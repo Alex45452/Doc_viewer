@@ -1,0 +1,16 @@
+services:
+  n8n:
+    build: .
+    image: n8n-pandoc
+    container_name: n8n
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./files:/files
+    command: start --tunnel
+    restart: unless-stopped
+
+volumes:
+  n8n_data:
+
