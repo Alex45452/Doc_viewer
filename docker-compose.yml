@@ -8,6 +8,8 @@ services:
     volumes:
       - n8n_data:/home/node/.n8n
       - ./files:/files
+    enviroment:
+      - N8N_SECURE_COOKIE=false
     command: start --tunnel
     restart: unless-stopped
 
